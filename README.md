@@ -1,8 +1,8 @@
-# 📦 Sistem Manajemen & Peramalan Stok Bahan Perabot
+# Sistem Manajemen & Peramalan Stok Bahan Perabot
 
 **Decision Support System berbasis Machine Learning untuk Prediksi Permintaan & Ketahanan Stok**
 
-🚀 **[Coba demo langsung](https://dss-stock.streamlit.app/)** (aplikasi bisa butuh ~30 detik untuk bangun kalau sedang tidur)
+**[Coba demo langsung](https://dss-stock.streamlit.app/)** (aplikasi bisa butuh ~30 detik untuk bangun kalau sedang tidur)
 
 [![Python](https://img.shields.io/badge/Python-3.12-blue)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-App-ff4b4b)](https://streamlit.io/)
@@ -10,7 +10,7 @@
 
 ---
 
-## 📖 Tentang Proyek
+## Tentang Proyek
 
 Proyek ini adalah **Sistem Pendukung Keputusan (Decision Support System)** berbasis web yang membantu manajer gudang memprediksi **permintaan mingguan** dan memproyeksikan **ketahanan stok** bahan baku perabot (busa, kain, dakron, dll). Sistem memanfaatkan model **Random Forest Regressor** yang dilatih pada dataset penjualan mingguan (Walmart Sales Dataset) sebagai basis peramalan permintaan, kemudian mengonversi hasil prediksi ke konteks lokal (Rupiah) menggunakan **kurs USD/IDR real-time**.
 
@@ -20,19 +20,19 @@ Dengan mensimulasikan kondisi musiman (cuaca, hari libur, harga BBM), sistem mem
 
 ---
 
-## ✨ Fitur Utama
+## Fitur Utama
 
-- 🎯 **Pemilihan Material** — pilih jenis bahan perabot yang ingin dianalisis melalui sidebar.
-- 📡 **Live Market Data** — mengambil kurs USD→IDR secara real-time dari [exchangerate-api.com](https://www.exchangerate-api.com/) (dengan nilai fallback jika API tidak tersedia) serta referensi harga BBM.
-- 🤖 **Simulasi Prediksi Permintaan** — input tanggal awal, status hari libur, perkiraan cuaca, harga barang, dan stok saat ini untuk memproyeksikan kebutuhan mingguan.
-- ⏳ **Analisis Ketahanan Stok (Run-Out Analysis)** — proyeksi hingga 12 minggu ke depan yang menghitung sisa stok tiap minggu dan mendeteksi titik *stockout*.
-- 📋 **Rekomendasi Manajerial Otomatis** — status **Kritis**, **Menipis**, atau **Sangat Aman** beserta saran tindakan (restock kilat, pemesanan segera, dsb).
-- 📥 **Unduh Laporan CSV** — hasil proyeksi dapat diunduh langsung sebagai laporan.
-- 📈 **Riwayat Pergerakan Barang** — visualisasi tren volume keluar barang dari waktu ke waktu dengan garis **Safety Stock** yang dapat disesuaikan.
+- **Pemilihan Material** — pilih jenis bahan perabot yang ingin dianalisis melalui sidebar.
+- **Live Market Data** — mengambil kurs USD→IDR secara real-time dari [exchangerate-api.com](https://www.exchangerate-api.com/) (dengan nilai fallback jika API tidak tersedia) serta referensi harga BBM.
+- **Simulasi Prediksi Permintaan** — input tanggal awal, status hari libur, perkiraan cuaca, harga barang, dan stok saat ini untuk memproyeksikan kebutuhan mingguan.
+- **Analisis Ketahanan Stok (Run-Out Analysis)** — proyeksi hingga 12 minggu ke depan yang menghitung sisa stok tiap minggu dan mendeteksi titik *stockout*.
+- **Rekomendasi Manajerial Otomatis** — status **Kritis**, **Menipis**, atau **Sangat Aman** beserta saran tindakan (restock kilat, pemesanan segera, dsb).
+- **Unduh Laporan CSV** — hasil proyeksi dapat diunduh langsung sebagai laporan.
+- **Riwayat Pergerakan Barang** — visualisasi tren volume keluar barang dari waktu ke waktu dengan garis **Safety Stock** yang dapat disesuaikan.
 
 ---
 
-## 🧠 Model Machine Learning
+## Model Machine Learning
 
 | Aspek | Detail |
 |---|---|
@@ -48,7 +48,7 @@ Model dilatih dan diekspor melalui `training.ipynb` menggunakan `joblib`, lalu d
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Komponen | Teknologi |
 |---|---|
@@ -61,7 +61,7 @@ Model dilatih dan diekspor melalui `training.ipynb` menggunakan `joblib`, lalu d
 
 ---
 
-## 📂 Struktur Proyek
+## Struktur Proyek
 
 ```
 decisionsupportsystem/
@@ -75,7 +75,7 @@ decisionsupportsystem/
 
 ---
 
-## 🚀 Instalasi & Menjalankan
+## Instalasi & Menjalankan
 
 ### Prasyarat
 
@@ -109,18 +109,18 @@ Aplikasi akan terbuka otomatis di browser pada `http://localhost:8501`.
 
 ---
 
-## 🔀 Alur Penggunaan
+## Alur Penggunaan
 
 1. Pilih **material/barang** yang ingin dianalisis dari sidebar.
-2. Buka tab **"🤖 Panel Simulasi & Ketahanan Stok"**.
+2. Buka tab **"Panel Simulasi & Ketahanan Stok"**.
 3. Isi form: tanggal awal pengecekan, status hari libur, perkiraan cuaca, harga dasar barang, dan jumlah stok saat ini.
 4. Tekan **"Analisis Pergerakan Stok"** — sistem menampilkan proyeksi permintaan & sisa stok hingga 12 minggu ke depan beserta rekomendasi manajerial.
 5. Unduh laporan proyeksi dalam format CSV bila diperlukan.
-6. Buka tab **"📈 Riwayat Pergerakan Barang"** untuk melihat tren historis volume keluar barang beserta garis batas *safety stock*.
+6. Buka tab **"Riwayat Pergerakan Barang"** untuk melihat tren historis volume keluar barang beserta garis batas *safety stock*.
 
 ---
 
-## 🔮 Pengembangan ke Depan
+## Pengembangan ke Depan
 
 - Menggunakan dataset inventaris riil (bukan adaptasi dataset ritel) agar prediksi lebih representatif untuk domain bahan perabot.
 - Menambahkan model alternatif (XGBoost, LSTM untuk deret waktu) sebagai pembanding performa.
@@ -129,13 +129,13 @@ Aplikasi akan terbuka otomatis di browser pada `http://localhost:8501`.
 
 ---
 
-## 👤 Penulis
+## Penulis
 
 **Surya Andika**
 Program Studi Informatika, Fakultas Teknologi Informasi, Universitas Andalas
 
 ---
 
-## 📄 Lisensi
+## Lisensi
 
 Proyek ini dibuat untuk keperluan pembelajaran dan riset di bidang sistem pendukung keputusan dan peramalan berbasis machine learning.

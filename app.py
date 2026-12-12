@@ -48,7 +48,7 @@ df = load_data()
 live_kurs = get_live_usd_idr()
 
 if df is None or model is None:
-    st.error("❌ Pastikan 'Walmart.csv' dan 'walmart_rf_model.pkl' berada di folder yang sama.")
+    st.error("Pastikan 'Walmart.csv' dan 'walmart_rf_model.pkl' berada di folder yang sama.")
     st.stop()
 
 # --- MAPPING DATA TOKO MENJADI NAMA BAHAN PERABOT ---
@@ -65,12 +65,12 @@ for i in daftar_id_asli:
     daftar_barang_ui.append(nama)
 
 # 3. SIDEBAR 
-st.sidebar.header("🎯 Pemilihan Material")
+st.sidebar.header("Pemilihan Material")
 selected_item_str = st.sidebar.selectbox("Pilih Material/Barang:", daftar_barang_ui, index=0)
 selected_item_id = int(selected_item_str.split("(ID: ")[1].replace(")", ""))
 
 st.sidebar.divider()
-st.sidebar.header("📡 Live Market Data")
+st.sidebar.header("Live Market Data")
 st.sidebar.info(
     f"**Kurs USD Saat Ini:**\nRp {live_kurs:,.0f} / 1 USD\n\n"
     f"**Harga BBM Referensi:**\nRp {HARGA_BBM_IDR_LITER:,.0f} / Liter"
@@ -79,37 +79,37 @@ st.sidebar.info(
 store_data = df[df['Store'] == selected_item_id].sort_values('Date')
 
 # 4. HEADER UTAMA
-st.title("📦 Sistem Manajemen & Peramalan Stok Bahan Perabot")
+st.title("Sistem Manajemen & Peramalan Stok Bahan Perabot")
 st.markdown("Analisis pergerakan inventaris dan simulasikan ketahanan stok di gudang minggu demi minggu untuk mencegah kekosongan material.")
 st.divider()
 
-tab1, tab2 = st.tabs(["🤖 Panel Simulasi & Ketahanan Stok", "📈 Riwayat Pergerakan Barang"])
+tab1, tab2 = st.tabs(["Panel Simulasi & Ketahanan Stok", "Riwayat Pergerakan Barang"])
 
 cuaca_mapping = {
-    "🌧️ Dingin / Hujan Lebat": 45.0,
-    "☁️ Sejuk / Mendung": 65.0,
-    "⛅ Hangat / Cerah Berawan": 80.0,
-    "☀️ Panas / Terik": 95.0
+    "Dingin / Hujan Lebat": 45.0,
+    "Sejuk / Mendung": 65.0,
+    "Hangat / Cerah Berawan": 80.0,
+    "Panas / Terik": 95.0
 }
 
 # ==========================================
 # TAB 1: PANEL PREDIKSI & KEPUTUSAN 
 # ==========================================
 with tab1:
-    st.subheader(f"📋 Pengecekan Logistik: {selected_item_str.split(' (')[0]}")
+    st.subheader(f"Pengecekan Logistik: {selected_item_str.split(' (')[0]}")
     
     with st.form("inventory_prediction_form"):
         col1, col2, col3 = st.columns(3)
         with col1:
-            target_date = st.date_input("📅 Tanggal Awal Pengecekan", datetime.date.today())
+            target_date = st.date_input("Tanggal Awal Pengecekan", datetime.date.today())
         with col2:
-            holiday_select = st.selectbox("🎉 Status Hari Libur", ["Bukan Hari Libur", "Ada Hari Libur Nasional"])
+            holiday_select = st.selectbox("Status Hari Libur", ["Bukan Hari Libur", "Ada Hari Libur Nasional"])
             sim_holiday_flag = 1 if holiday_select == "Ada Hari Libur Nasional" else 0
         with col3:
-            cuaca_select = st.selectbox("🌤️ Perkiraan Cuaca Awal", list(cuaca_mapping.keys()))
+            cuaca_select = st.selectbox("Perkiraan Cuaca Awal", list(cuaca_mapping.keys()))
             
         st.markdown("---")
-        st.markdown("**🛒 Profil & Status Barang di Gudang**")
+        st.markdown("**Profil & Status Barang di Gudang**")
         
         col_stok1, col_stok2 = st.columns(2)
         with col_stok1:
@@ -126,7 +126,7 @@ with tab1:
         sim_unemp = float(store_data['Unemployment'].mean())
         
         st.markdown("<br>", unsafe_allow_html=True)
-        st.subheader("⏳ Proyeksi Ketahanan Stok (Run-Out Analysis)")
+        st.subheader("Proyeksi Ketahanan Stok (Run-Out Analysis)")
 
         stok_berjalan = stok_saat_ini
         tanggal_berjalan = target_date
@@ -147,7 +147,7 @@ with tab1:
             kebutuhan_unit = int(pred_idr / harga_rata_barang)
             
             sisa_akhir = stok_berjalan - kebutuhan_unit
-            status = "✅ Aman" if sisa_akhir > 0 else "❌ Habis (Stockout)"
+            status = "Aman" if sisa_akhir > 0 else "Habis (Stockout)"
             
             tabel_proyeksi.append({
                 "Minggu Ke-": i,
@@ -171,29 +171,29 @@ with tab1:
         nama_file_csv = f"Proyeksi_Stok_{selected_item_str.split(' (')[0].replace(' ', '_')}.csv"
         
         st.download_button(
-            label="📥 Unduh Laporan Proyeksi (CSV)",
+            label="Unduh Laporan Proyeksi (CSV)",
             data=csv_data,
             file_name=nama_file_csv,
             mime="text/csv",
         )
         
-        st.markdown("### 📋 Kesimpulan & Rekomendasi Manajerial")
+        st.markdown("### Kesimpulan & Rekomendasi Manajerial")
         minggu_bertahan = len(df_hasil)
         kebutuhan_minggu_1 = df_hasil.iloc[0]["Estimasi Permintaan (Unit)"]
 
         if minggu_bertahan == 1 and sisa_akhir <= 0:
-            st.error(f"🚨 **KRITIS:** Stok sebesar {stok_saat_ini} unit **tidak cukup** untuk memenuhi permintaan minggu ini (Estimasi: {kebutuhan_minggu_1} unit). Segera lakukan *restock* kilat!")
+            st.error(f"**KRITIS:** Stok sebesar {stok_saat_ini} unit **tidak cukup** untuk memenuhi permintaan minggu ini (Estimasi: {kebutuhan_minggu_1} unit). Segera lakukan *restock* kilat!")
         elif minggu_bertahan < 4:
-            st.warning(f"⚠️ **MENIPIS:** Stok diproyeksikan akan **habis dalam {minggu_bertahan} minggu**. Lakukan pemesanan barang ke *supplier* sekarang agar barang tiba sebelum {df_hasil.iloc[-1]['Periode Tanggal']}.")
+            st.warning(f"**MENIPIS:** Stok diproyeksikan akan **habis dalam {minggu_bertahan} minggu**. Lakukan pemesanan barang ke *supplier* sekarang agar barang tiba sebelum {df_hasil.iloc[-1]['Periode Tanggal']}.")
         else:
-            st.success(f"🛡️ **SANGAT AMAN:** Ketahanan stok sangat baik. Gudang diproyeksikan baru akan kosong setelah **{minggu_bertahan} minggu**. Tidak perlu re-stok dalam waktu dekat.")
+            st.success(f"**SANGAT AMAN:** Ketahanan stok sangat baik. Gudang diproyeksikan baru akan kosong setelah **{minggu_bertahan} minggu**. Tidak perlu re-stok dalam waktu dekat.")
 
 
 # ==========================================
 # TAB 2: RIWAYAT TREN PENJUALAN DENGAN GARIS AMAN
 # ==========================================
 with tab2:
-    st.subheader(f"📈 Riwayat Estimasi Perputaran {selected_item_str.split(' (')[0]}")
+    st.subheader(f"Riwayat Estimasi Perputaran {selected_item_str.split(' (')[0]}")
     
     col_grafik1, col_grafik2 = st.columns(2)
     with col_grafik1:
