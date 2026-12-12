@@ -2,7 +2,9 @@
 
 **Decision Support System berbasis Machine Learning untuk Prediksi Permintaan & Ketahanan Stok**
 
-[![Python](https://img.shields.io/badge/Python-3.9%2B-blue)](https://www.python.org/)
+🚀 **[Coba demo langsung](https://dss-stock.streamlit.app/)** (aplikasi bisa butuh ~30 detik untuk bangun kalau sedang tidur)
+
+[![Python](https://img.shields.io/badge/Python-3.12-blue)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-App-ff4b4b)](https://streamlit.io/)
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-RandomForest-f89939)](https://scikit-learn.org/)
 
@@ -69,7 +71,7 @@ decisionsupportsystem/
 └── walmart_rf_model.pkl        # Model terlatih hasil ekspor training.ipynb
 ```
 
-> ⚠️ **Catatan:** File `Walmart.csv` dan `walmart_rf_model.pkl` dirujuk oleh `app.py` namun **tidak disertakan** dalam repositori ini. Jalankan `training.ipynb` terlebih dahulu (dengan `Walmart.csv` tersedia) untuk menghasilkan `walmart_rf_model.pkl`, atau pastikan kedua file tersebut berada di direktori yang sama dengan `app.py`.
+> **Catatan:** `Walmart.csv` dan model `walmart_rf_model.pkl` sudah ada di repositori ini, jadi aplikasi bisa langsung dijalankan. Model disimpan dengan scikit-learn 1.6.1, jadi pakai versi yang tertulis di `requirements.txt`. Jalankan ulang `training.ipynb` hanya jika ingin melatih model dari awal.
 
 ---
 
@@ -77,7 +79,7 @@ decisionsupportsystem/
 
 ### Prasyarat
 
-- Python 3.9 atau lebih baru
+- Python 3.12 (versi yang dipakai di Streamlit Community Cloud)
 - Dataset `Walmart.csv`
 - Koneksi internet (untuk mengambil kurs USD/IDR secara live — opsional, ada fallback)
 
@@ -85,7 +87,7 @@ decisionsupportsystem/
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/suryaandika3005/decisionsupportsystem.git
+git clone https://github.com/surya-andika/decisionsupportsystem.git
 cd decisionsupportsystem
 
 # 2. Buat virtual environment (opsional tapi disarankan)
