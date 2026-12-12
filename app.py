@@ -117,7 +117,7 @@ with tab1:
         with col_stok2:
             stok_saat_ini = st.number_input("Jumlah Fisik Stok di Gudang Saat Ini (Unit)", min_value=0, value=450, step=10)
 
-        submit_btn = st.form_submit_button("Analisis Pergerakan Stok", type="primary", use_container_width=True)
+        submit_btn = st.form_submit_button("Analisis Pergerakan Stok", type="primary", width="stretch")
 
     if submit_btn:
         sim_temp_f = cuaca_mapping[cuaca_select]
@@ -164,7 +164,7 @@ with tab1:
             tanggal_berjalan += datetime.timedelta(days=7) 
             
         df_hasil = pd.DataFrame(tabel_proyeksi)
-        st.dataframe(df_hasil, use_container_width=True, hide_index=True)
+        st.dataframe(df_hasil, width="stretch", hide_index=True)
         
         # --- FITUR TAMBAHAN: UNDUH LAPORAN CSV ---
         csv_data = df_hasil.to_csv(index=False).encode('utf-8')
@@ -222,4 +222,4 @@ with tab2:
     )
     
     fig_time.update_layout(hovermode="x unified")
-    st.plotly_chart(fig_time, use_container_width=True)
+    st.plotly_chart(fig_time, width="stretch")
